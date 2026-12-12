@@ -1,0 +1,26 @@
+{
+  "version": "0.2.4",
+  "repo": "https://github.com/modrollstudio/Checks",
+  "files": [
+    "character-creation.md",
+    "presets.md",
+    "traits.md",
+    "skills.md",
+    "proficiency.md",
+    "exploration.md",
+    "social.md",
+    "rests.md",
+    "levelling.md",
+    "body.md",
+    "stat-screen.md",
+    "vanilla-saves.md",
+    "death-messages.md",
+    "scores-config.md",
+    "bonus-sources.md",
+    "check-triggers.md",
+    "entity-score-profiles.md",
+    "critfall.md",
+    "api.md"
+  ],
+  "synced": "2026-12-10"
+}
