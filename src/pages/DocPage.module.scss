@@ -33,6 +33,7 @@
 }
 .content {
   max-width: 75ch;
+  overflow-wrap: break-word;
 
   :global {
     h2, h3, h4 { scroll-margin-top: 80px; }
