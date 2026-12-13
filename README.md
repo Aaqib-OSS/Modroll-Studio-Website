@@ -25,15 +25,17 @@ npm run sync-docs -- <slug>   # copy a mod's docs from its release tag into src/
 
 ## Tests
 
-`npm run test:e2e` builds the site, serves `dist/` with `npx wrangler dev` the way
-Cloudflare does (locally, no login), and runs the Playwright tests in `e2e/` in
-Chromium, once in a desktop window and once in a phone window. They check that:
+`npm run test:e2e` builds the site, serves `dist/` with `npx wrangler dev --local` the way
+Cloudflare does (no login, and the AI binding stays off), and runs the Playwright tests in `e2e/` in
+Chromium, once in a desktop window and once in a phone window. The tests answer `/api/ask`
+themselves, so none reaches Workers AI. They check that:
 
-- every page in the sitemap loads with its canonical URL, one h1 and nothing wider than the screen
-- the Mods menu, the cards and the wordmark move between pages without a full reload
-- unknown URLs get the 404 page with a 404 status, and `public/_redirects` works
-- every internal link and `#anchor` in the built pages points at something that exists, and every page they reach is in `public/sitemap.xml`
+- every page in the sitemap and every doc page loads with its canonical URL, one h1, its text (not "Loading…") and nothing wider than the screen
+- the Mods menu, the cards, the wordmark, the Docs button, the docs sidebar and links in a doc's text move between pages without a full reload
+- unknown URLs, an unknown doc among them, get the 404 page with a 404 status, and `public/_redirects` works
+- every internal link and `#anchor` in the built pages points at something that exists, and every page they reach is in the sitemap the site serves (or is a copy of a page that is)
 - the footer keeps the build's year when the visitor's clock is already in the next year
+- the Ask button opens the panel and Escape closes it; Enter sends and Shift+Enter starts a new line; the request carries the page's mod and the last 6 turns; it shows a waiting message and can't send twice; answers link their sources, which open in the site and land on their heading; the limit, not found and failed request messages show; and on a phone the panel fits the screen
 
 Any console error fails a test. If something is already serving port 8799, the
 tests use it instead of building.

@@ -17,7 +17,8 @@ export default defineConfig({
   ],
   webServer: {
     // wrangler serves dist the way Cloudflare does: the 404 page with its status, _redirects, and /x.html to /x.
-    command: 'npm run build && npx wrangler dev --port 8799',
+    // --local keeps the AI binding off, so it needs no login and no test reaches Workers AI.
+    command: 'npm run build && npx wrangler dev --local --port 8799',
     url: 'http://localhost:8799',
     reuseExistingServer: !ci,
     env: { WRANGLER_SEND_METRICS: 'false' },

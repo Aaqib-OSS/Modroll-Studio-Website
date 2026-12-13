@@ -1,14 +1,4 @@
-import { test, expect } from './fixtures.js';
-
-// A full page load would drop this flag, so it proves the move happened inside the app.
-async function open(page, path) {
-  await page.goto(path, { waitUntil: 'networkidle' });
-  await page.evaluate(() => { window.sameDocument = true; });
-}
-
-async function expectSameDocument(page) {
-  expect(await page.evaluate(() => window.sameDocument)).toBe(true);
-}
+import { test, expect, open, expectSameDocument } from './fixtures.js';
 
 test('the Mods menu finds a mod and opens its page', async ({ page }) => {
   await open(page, '/');
