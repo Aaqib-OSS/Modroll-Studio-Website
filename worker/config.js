@@ -1,0 +1,11 @@
+export const EMBEDDING_MODEL = '@cf/baai/bge-base-en-v1.5';
+export const TEXT_MODEL = '@cf/meta/llama-3.3-70b-instruct-fp8-fast';
+export const MAX_QUESTION = 500;
+export const MAX_HISTORY = 6;
+export const MAX_HISTORY_TEXT = 1000;
+export const TOP_K = 10;
+export const PASSAGES = 5;
+export const MIN_SCORE = 0.6;
+export const MOD_BOOST = 0.05;
+export const MAX_BODY = 64 * 1024;
+export const DAILY_QUESTIONS = 20;

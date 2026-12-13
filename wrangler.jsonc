@@ -1,13 +1,39 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "modroll-studio-site",
+  "main": "worker/index.js",
   "compatibility_date": "2026-07-10",
   "observability": {
     "enabled": true
   },
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"],
     // each page has its own HTML file (scripts/prerender.js); unknown URLs get 404.html with a 404 status
     "not_found_handling": "404-page"
+  },
+  "ai": { "binding": "AI" },
+  "vectorize": [{ "binding": "VECTORIZE", "index_name": "modroll-docs" }],
+  "kv_namespaces": [{ "binding": "STATE", "id": "4702c27f39e14708a77d91c673acae82" }],
+  "ratelimits": [{ "name": "ASK_LIMITER", "namespace_id": "1001", "simple": { "limit": 10, "period": 60 } }],
+  "triggers": { "crons": ["*/30 * * * *"] },
+  "vars": { "VECTORIZE_INDEX": "modroll-docs" },
+  "env": {
+    // npx wrangler dev --env dev: real Workers AI and the modroll-docs-dev index, everything else local
+    "dev": {
+      // /__scheduled is how --test-scheduled fills the index locally
+      "assets": {
+        "directory": "./dist",
+        "binding": "ASSETS",
+        "run_worker_first": ["/api/*", "/__scheduled"],
+        "not_found_handling": "404-page"
+      },
+      "ai": { "binding": "AI", "remote": true },
+      "vectorize": [{ "binding": "VECTORIZE", "index_name": "modroll-docs-dev", "remote": true }],
+      "kv_namespaces": [{ "binding": "STATE", "id": "local-dev" }],
+      "ratelimits": [{ "name": "ASK_LIMITER", "namespace_id": "1001", "simple": { "limit": 10, "period": 60 } }],
+      "vars": { "VECTORIZE_INDEX": "modroll-docs-dev" }
+    }
   }
 }
