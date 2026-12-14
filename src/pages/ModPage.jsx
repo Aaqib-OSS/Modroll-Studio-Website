@@ -10,6 +10,7 @@ import FadeInOnScroll from '../components/FadeInOnScroll/FadeInOnScroll.jsx';
 import FloatingEmbers from '../components/FloatingEmbers/FloatingEmbers.jsx';
 import { getMod, isReleased, statusLabel } from '../data/mods.js';
 import { modHead } from '../data/head.js';
+import { hasDocs } from '../data/docs.js';
 import NotFound from './NotFound.jsx';
 import styles from './ModPage.module.scss';
 
@@ -114,6 +115,11 @@ export default function ModPage() {
                 {link.label} — coming soon
               </Button>
             ))}
+            {hasDocs(mod) && (
+              <Button variant="ghost" to={`/mods/${mod.slug}/docs`}>
+                Docs
+              </Button>
+            )}
           </div>
         </Section>
       )}

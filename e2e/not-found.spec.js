@@ -1,11 +1,11 @@
 import { readFileSync } from 'node:fs';
-import { test, expect } from './fixtures.js';
+import { test, expect, open, expectSameDocument } from './fixtures.js';
 
 test.describe('the 404 page', () => {
   // Chromium logs the 404 status of the page itself as a console error.
   test.use({ allowedErrors: [/status of 404/] });
 
-  for (const path of ['/nope', '/mods/nope']) {
+  for (const path of ['/nope', '/mods/nope', '/mods/critfall/docs/nope']) {
     test(`${path} gets the 404 page with a 404 status`, async ({ page }) => {
       const response = await page.goto(path, { waitUntil: 'networkidle' });
       expect(response.status()).toBe(404);
@@ -15,12 +15,11 @@ test.describe('the 404 page', () => {
   }
 
   test('Back to home works from the 404 page', async ({ page }) => {
-    await page.goto('/nope', { waitUntil: 'networkidle' });
-    await page.evaluate(() => { window.sameDocument = true; });
+    await open(page, '/nope');
     await page.getByRole('link', { name: 'Back to home' }).click();
     await expect(page).toHaveURL('/');
     await expect(page).toHaveTitle('Modroll Studio — Tabletop dice mods for Minecraft');
-    expect(await page.evaluate(() => window.sameDocument)).toBe(true);
+    await expectSameDocument(page);
   });
 });
 

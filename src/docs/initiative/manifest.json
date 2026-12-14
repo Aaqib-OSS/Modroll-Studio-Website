@@ -1,0 +1,16 @@
+{
+  "version": "0.3.6",
+  "repo": "https://github.com/modrollstudio/Initiative",
+  "files": [
+    "player-guide.md",
+    "encounters.md",
+    "turns.md",
+    "actions.md",
+    "ui.md",
+    "rolls.md",
+    "multiplayer.md",
+    "config.md",
+    "api.md"
+  ],
+  "synced": "2026-12-14"
+}

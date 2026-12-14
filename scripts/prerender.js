@@ -2,12 +2,13 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 
-const { render, mods, modHead, notFoundTitle } = await import('../dist-ssr/entry-server.js');
+const { render, mods, modHead, notFoundTitle, docPages } = await import('../dist-ssr/entry-server.js');
 const template = await readFile('dist/index.html', 'utf8');
 
 const pages = [
   { url: '/', file: 'index.html' },
   ...mods.map((mod) => ({ url: `/mods/${mod.slug}`, file: `mods/${mod.slug}.html`, head: modHead(mod) })),
+  ...docPages(),
   { url: '/404', file: '404.html', head: { title: notFoundTitle }, noCanonical: true },
 ];
 

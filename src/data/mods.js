@@ -16,6 +16,8 @@ import placeholderIcon from '../assets/modroll-glyph.png';
 // a mod with requires is labelled an add-on of that mod.
 // name is the short name used across the site; fullName (optional) is the store name used in the
 // page <title> for search.
+// docs lists the files from the repo's docs/ folder shown on the site, in sidebar order; after changing a
+// released mod's version or docs, run npm run sync-docs -- <slug>.
 const mods = [
   {
     slug: 'critfall',
@@ -23,7 +25,7 @@ const mods = [
     icon: critfallIcon,
     tagline: 'Tabletop style d20 combat for Minecraft.',
     status: 'Released',
-    version: '0.2.15',
+    version: '0.2.26',
     mcVersion: '1.21.1',
     loaders: ['NeoForge', 'Fabric'],
     description: [
@@ -57,6 +59,19 @@ const mods = [
       },
     ],
     repo: 'https://github.com/modrollstudio/Critfall',
+    docs: [
+      { file: 'player-guide.md', group: 'Player guide' },
+      { file: 'faq.md', group: 'Playing' },
+      { file: 'dice-expressions.md', group: 'Playing' },
+      { file: 'client-feedback.md', group: 'Playing' },
+      { file: 'quickstart.md', group: 'Pack makers' },
+      { file: 'presets.md', group: 'Pack makers' },
+      { file: 'rules-config.md', group: 'Pack makers' },
+      { file: 'commands.md', group: 'Pack makers' },
+      { file: 'datapack-formats.md', group: 'Pack makers' },
+      { file: 'compat.md', group: 'Pack makers' },
+      { file: 'api.md', group: 'Developers' },
+    ],
     links: [
       { label: 'Modrinth', href: 'https://modrinth.com/mod/critfall' },
       { label: 'CurseForge', href: 'https://www.curseforge.com/minecraft/mc-mods/critfall' },
@@ -69,7 +84,7 @@ const mods = [
     icon: initiativeIcon,
     tagline: 'Turn-based, initiative-driven combat for Minecraft. Out now on CurseForge.',
     status: 'Released',
-    version: '0.3.15',
+    version: '0.3.6',
     mcVersion: '1.21.1',
     loaders: ['NeoForge', 'Fabric'],
     requires: { slug: 'critfall', version: '0.2.16' },
@@ -104,6 +119,17 @@ const mods = [
       },
     ],
     repo: 'https://github.com/modrollstudio/Initiative',
+    docs: [
+      { file: 'player-guide.md', group: 'Player guide' },
+      { file: 'encounters.md', group: 'Playing' },
+      { file: 'turns.md', group: 'Playing' },
+      { file: 'actions.md', group: 'Playing' },
+      { file: 'ui.md', group: 'Playing' },
+      { file: 'rolls.md', group: 'Playing' },
+      { file: 'multiplayer.md', group: 'Playing' },
+      { file: 'config.md', group: 'Pack makers' },
+      { file: 'api.md', group: 'Developers' },
+    ],
     links: [
       { label: 'CurseForge', href: 'https://www.curseforge.com/minecraft/mc-mods/critfall-initiative' },
     ],
@@ -115,7 +141,7 @@ const mods = [
     icon: checksIcon,
     tagline: "Ability scores, skills, saves and character creation for Minecraft, built on Critfall's d20 engine. Out now on CurseForge.",
     status: 'Released',
-    version: '0.2.4',
+    version: '0.2.5',
     mcVersion: '1.21.1',
     loaders: ['NeoForge', 'Fabric'],
     requires: { slug: 'critfall', version: '0.2.20' },
@@ -150,6 +176,28 @@ const mods = [
       },
     ],
     repo: 'https://github.com/modrollstudio/Checks',
+    docs: [
+      { file: 'player-guide.md', group: 'Player guide' },
+      { file: 'character-creation.md', group: 'Playing' },
+      { file: 'presets.md', group: 'Playing' },
+      { file: 'traits.md', group: 'Playing' },
+      { file: 'skills.md', group: 'Playing' },
+      { file: 'proficiency.md', group: 'Playing' },
+      { file: 'exploration.md', group: 'Playing' },
+      { file: 'social.md', group: 'Playing' },
+      { file: 'rests.md', group: 'Playing' },
+      { file: 'levelling.md', group: 'Playing' },
+      { file: 'body.md', group: 'Playing' },
+      { file: 'stat-screen.md', group: 'Playing' },
+      { file: 'vanilla-saves.md', group: 'Playing' },
+      { file: 'death-messages.md', group: 'Playing' },
+      { file: 'scores-config.md', group: 'Pack makers' },
+      { file: 'bonus-sources.md', group: 'Pack makers' },
+      { file: 'check-triggers.md', group: 'Pack makers' },
+      { file: 'entity-score-profiles.md', group: 'Pack makers' },
+      { file: 'critfall.md', group: 'Pack makers' },
+      { file: 'api.md', group: 'Developers' },
+    ],
     links: [
       { label: 'CurseForge', href: 'https://www.curseforge.com/minecraft/mc-mods/critfall-checks' },
     ],
@@ -161,7 +209,7 @@ const mods = [
     icon: horsemanIcon,
     tagline: "A Halloween boss for Minecraft, built on Critfall's d20 engine.",
     status: 'Released',
-    version: '0.2.0',
+    version: '0.2.1',
     mcVersion: '1.21.1',
     loaders: ['NeoForge', 'Fabric'],
     requires: { slug: 'critfall', version: '0.2.19' },
@@ -196,6 +244,10 @@ const mods = [
       },
     ],
     repo: 'https://github.com/modrollstudio/Headless-Horseman',
+    docs: [
+      { file: 'player-guide.md', group: 'Player guide' },
+      { file: 'reference.md', group: 'Pack makers' },
+    ],
     links: [
       { label: 'Modrinth', href: 'https://modrinth.com/mod/critfall-headless-horseman'},
       { label: 'CurseForge', href: 'https://www.curseforge.com/minecraft/mc-mods/critfall-headless-horseman' },

@@ -1,10 +1,8 @@
-import { readFileSync } from 'node:fs';
 import { test, expect } from './fixtures.js';
 
-const start = [...readFileSync(new URL('../public/sitemap.xml', import.meta.url), 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)]
-  .map((match) => new URL(match[1]).pathname);
-
 test('every internal link and anchor resolves, and every page is in the sitemap', async ({ request, baseURL }) => {
+  const sitemap = await (await request.get('/sitemap.xml')).text();
+  const start = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => new URL(match[1]).pathname);
   const responses = new Map();
   async function get(path) {
     if (!responses.has(path)) {
@@ -39,7 +37,10 @@ test('every internal link and anchor resolves, and every page is in the sitemap'
     }
   }
   for (const page of crawled) {
-    if (responses.get(page).status === 200 && !start.includes(page)) failures.push(`${page}: not in the sitemap`);
+    const { status, html } = responses.get(page);
+    const canonical = html?.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+    const listed = start.includes(page) || (canonical && start.includes(new URL(canonical).pathname));
+    if (status === 200 && !listed) failures.push(`${page}: not in the sitemap`);
   }
   expect(failures).toEqual([]);
 });
