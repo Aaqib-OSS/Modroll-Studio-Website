@@ -25,7 +25,7 @@ const mods = [
     icon: critfallIcon,
     tagline: 'Tabletop style d20 combat for Minecraft.',
     status: 'Released',
-    version: '0.2.25',
+    version: '0.2.26',
     mcVersion: '1.21.1',
     loaders: ['NeoForge', 'Fabric'],
     description: [
@@ -60,6 +60,7 @@ const mods = [
     ],
     repo: 'https://github.com/modrollstudio/Critfall',
     docs: [
+      { file: 'player-guide.md', group: 'Player guide' },
       { file: 'faq.md', group: 'Playing' },
       { file: 'dice-expressions.md', group: 'Playing' },
       { file: 'client-feedback.md', group: 'Playing' },
@@ -83,7 +84,7 @@ const mods = [
     icon: initiativeIcon,
     tagline: 'Turn-based, initiative-driven combat for Minecraft. Out now on CurseForge.',
     status: 'Released',
-    version: '0.3.5',
+    version: '0.3.6',
     mcVersion: '1.21.1',
     loaders: ['NeoForge', 'Fabric'],
     requires: { slug: 'critfall', version: '0.2.16' },
@@ -119,6 +120,7 @@ const mods = [
     ],
     repo: 'https://github.com/modrollstudio/Initiative',
     docs: [
+      { file: 'player-guide.md', group: 'Player guide' },
       { file: 'encounters.md', group: 'Playing' },
       { file: 'turns.md', group: 'Playing' },
       { file: 'actions.md', group: 'Playing' },
@@ -139,7 +141,7 @@ const mods = [
     icon: checksIcon,
     tagline: "Ability scores, skills, saves and character creation for Minecraft, built on Critfall's d20 engine. Out now on CurseForge.",
     status: 'Released',
-    version: '0.2.4',
+    version: '0.2.5',
     mcVersion: '1.21.1',
     loaders: ['NeoForge', 'Fabric'],
     requires: { slug: 'critfall', version: '0.2.20' },
@@ -175,6 +177,7 @@ const mods = [
     ],
     repo: 'https://github.com/modrollstudio/Checks',
     docs: [
+      { file: 'player-guide.md', group: 'Player guide' },
       { file: 'character-creation.md', group: 'Playing' },
       { file: 'presets.md', group: 'Playing' },
       { file: 'traits.md', group: 'Playing' },
@@ -206,7 +209,7 @@ const mods = [
     icon: horsemanIcon,
     tagline: "A Halloween boss for Minecraft, built on Critfall's d20 engine.",
     status: 'Released',
-    version: '0.2.0',
+    version: '0.2.1',
     mcVersion: '1.21.1',
     loaders: ['NeoForge', 'Fabric'],
     requires: { slug: 'critfall', version: '0.2.19' },
@@ -242,6 +245,7 @@ const mods = [
     ],
     repo: 'https://github.com/modrollstudio/Headless-Horseman',
     docs: [
+      { file: 'player-guide.md', group: 'Player guide' },
       { file: 'reference.md', group: 'Pack makers' },
     ],
     links: [
