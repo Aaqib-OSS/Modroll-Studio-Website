@@ -11,6 +11,18 @@ async function answerAsk(page, reply) {
   return requests;
 }
 
+async function answerSend(page, reply) {
+  const requests = [];
+  await page.route('**/api/send-question', async (route) => {
+    requests.push(route.request().postDataJSON());
+    const { status, body } = await reply(requests.length);
+    await route.fulfill({ status, json: body });
+  });
+  return requests;
+}
+
+const notFound = () => ({ status: 200, body: { status: 'not_found' } });
+
 function answer(text, sources = []) {
   return { status: 200, body: { status: 'answer', answer: text, sources } };
 }
@@ -129,6 +141,16 @@ test.describe('when the daily limit is reached', () => {
     await expect(dialog.getByRole('link', { name: 'Open an issue on GitHub' }))
       .toHaveAttribute('href', 'https://github.com/modrollstudio/Checks/issues/new');
   });
+
+  test('a send over the daily cap says so', async ({ page }) => {
+    await answerAsk(page, notFound);
+    await answerSend(page, () => ({ status: 429, body: { status: 'limit' } }));
+    await open(page, '/');
+    await openPanel(page);
+    await ask(page, 'Dragons?');
+    await page.getByRole('dialog').getByRole('button', { name: 'Send to the studio' }).click();
+    await expect(page.getByRole('dialog')).toContainText("You've sent a lot today. You can still email hello@modroll.studio.");
+  });
 });
 
 test('a question the docs do not answer says so', async ({ page }) => {
@@ -137,6 +159,67 @@ test('a question the docs do not answer says so', async ({ page }) => {
   await openPanel(page);
   await ask(page, 'How do I fly?');
   await expect(page.getByRole('dialog')).toContainText("I couldn't find that in our docs.");
+});
+
+test("a question Ask can't answer can be sent to the studio", async ({ page }) => {
+  await answerAsk(page, notFound);
+  const sends = await answerSend(page, () => ({ status: 200, body: { status: 'sent' } }));
+  await open(page, '/mods/checks');
+  await openPanel(page);
+  await expect(page.getByRole('dialog')).toContainText("We don't store your questions. One you send to us comes to us by email.");
+  await ask(page, 'Can I play as a dragon?');
+  const dialog = page.getByRole('dialog');
+  await expect(dialog).toContainText("Should I send this question to the studio so we can add it to the docs? Only the question is sent, so we can't reply.");
+  await dialog.getByRole('button', { name: 'Send to the studio' }).click();
+  await expect(dialog).toContainText('Sent. Thanks!');
+  await expect(dialog.getByRole('button', { name: 'Send to the studio' })).toHaveCount(0);
+  expect(sends).toEqual([{ question: 'Can I play as a dragon?', mod: 'checks' }]);
+});
+
+test('after a send from the keyboard, focus goes back to the question box', async ({ page }) => {
+  await answerAsk(page, notFound);
+  await answerSend(page, () => ({ status: 200, body: { status: 'sent' } }));
+  await open(page, '/');
+  await openPanel(page);
+  await ask(page, 'Dragons?');
+  const dialog = page.getByRole('dialog');
+  await dialog.getByRole('button', { name: 'Send to the studio' }).focus();
+  await page.keyboard.press('Enter');
+  await expect(dialog).toContainText('Sent. Thanks!');
+  await expect(page.getByLabel('Your question')).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+});
+
+test('the send button shows only under the latest question Ask could not answer', async ({ page }) => {
+  await answerAsk(page, (n) => (n === 2 ? notFound() : answer(`Answer ${n}`)));
+  await open(page, '/');
+  await openPanel(page);
+  const button = page.getByRole('dialog').getByRole('button', { name: 'Send to the studio' });
+  await ask(page, 'Question 1');
+  await expect(page.getByRole('dialog')).toContainText('Answer 1');
+  await expect(button).toHaveCount(0);
+  await ask(page, 'Question 2');
+  await expect(button).toBeVisible();
+  await ask(page, 'Question 3');
+  await expect(page.getByRole('dialog')).toContainText('Answer 3');
+  await expect(button).toHaveCount(0);
+});
+
+test('a slow send can be clicked once', async ({ page }) => {
+  await answerAsk(page, notFound);
+  let release;
+  const sends = await answerSend(page, () => new Promise((resolve) => { release = () => resolve({ status: 200, body: { status: 'sent' } }); }));
+  await open(page, '/');
+  await openPanel(page);
+  await ask(page, 'Dragons?');
+  const button = page.getByRole('dialog').getByRole('button', { name: 'Send to the studio' });
+  await button.dblclick();
+  await expect(button).toBeDisabled();
+  await expect.poll(() => sends.length).toBe(1);
+  release();
+  await expect(page.getByRole('dialog')).toContainText('Sent. Thanks!');
+  expect(sends).toHaveLength(1);
 });
 
 test.describe('when the request fails', () => {
@@ -149,6 +232,16 @@ test.describe('when the request fails', () => {
     await openPanel(page);
     await ask(page, 'Are you there?');
     await expect(page.getByRole('dialog')).toContainText("I'm busy right now. Try again in a minute.");
+  });
+
+  test('a failed send says so', async ({ page }) => {
+    await answerAsk(page, notFound);
+    await page.route('**/api/send-question', (route) => route.abort());
+    await open(page, '/');
+    await openPanel(page);
+    await ask(page, 'Dragons?');
+    await page.getByRole('dialog').getByRole('button', { name: 'Send to the studio' }).click();
+    await expect(page.getByRole('dialog')).toContainText("Couldn't send it. You can email hello@modroll.studio.");
   });
 });
 

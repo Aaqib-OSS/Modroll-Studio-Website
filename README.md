@@ -35,7 +35,7 @@ themselves, so none reaches Workers AI. They check that:
 - unknown URLs, an unknown doc among them, get the 404 page with a 404 status, and `public/_redirects` works
 - every internal link and `#anchor` in the built pages points at something that exists, and every page they reach is in the sitemap the site serves (or is a copy of a page that is)
 - the footer keeps the build's year when the visitor's clock is already in the next year
-- the Ask button opens the panel and Escape closes it; Enter sends and Shift+Enter starts a new line; the request carries the page's mod and the last 6 turns; it shows a waiting message and can't send twice; answers link their sources, which open in the site and land on their heading; the limit, not found and failed request messages show; and on a phone the panel fits the screen
+- the Ask button opens the panel and Escape closes it; Enter sends and Shift+Enter starts a new line; the request carries the page's mod and the last 6 turns; it shows a waiting message and can't send twice; answers link their sources, which open in the site and land on their heading; the limit, not found and failed request messages show; a question Ask can't answer can be sent to the studio; and on a phone the panel fits the screen
 
 Any console error fails a test. If something is already serving port 8799, the
 tests use it instead of building.
@@ -53,7 +53,11 @@ splits the docs into sections (`dist/docs-chunks.json`), and every 30 minutes a 
 the sections that changed with Workers AI into the Vectorize index `modroll-docs`, keeping
 track of what it indexed in the KV namespace `STATE`. A question finds the closest
 sections and a text model answers from them, linking each section it used. Questions are
-never logged or stored. Each player gets 10 questions a minute and 20 a day; the daily count
+never logged or stored. When Ask can't answer, the player can send that one question to the
+studio: `/api/send-question` emails it, with the mod and the date, from ask@modroll.studio to
+hello@modroll.studio, at most 3 a day per player. Sending needs modroll.studio onboarded for
+sending in Cloudflare's Email Service and hello@modroll.studio verified as a destination
+address. Each player gets 10 questions a minute and 20 a day; the daily count
 is kept in `STATE` under a hash of the IP with a salt, and both expire when the UTC day ends.
 
 To try it locally (needs `npx wrangler login`; uses the real Workers AI and the

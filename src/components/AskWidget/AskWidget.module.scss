@@ -98,6 +98,26 @@
     text-decoration: underline;
   }
 }
+.offer {
+  margin: var(--space-xs) 0 0;
+  font-size: var(--text-sm);
+
+  button {
+    margin-top: var(--space-xs);
+    padding: var(--space-xs) var(--space-sm);
+    border: 2px solid var(--color-primary-dark);
+    background: var(--color-primary);
+    color: var(--color-bg);
+    font-family: var(--font-display);
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
 .pending {
   margin: 0;
   color: var(--color-muted);
