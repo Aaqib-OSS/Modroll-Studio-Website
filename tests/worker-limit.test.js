@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { DAILY_QUESTIONS } from '../worker/config.js';
-import { underDailyLimit } from '../worker/limit.js';
+import { DAILY_QUESTIONS, DAILY_SENDS } from '../worker/config.js';
+import { underDailyLimit, underDailySends } from '../worker/limit.js';
 
 function fakeKv() {
   const store = new Map();
@@ -33,4 +33,15 @@ test('keeps no IP address, and everything expires when the day ends', async () =
     Date.UTC(2026, 11, 12) / 1000,
     Date.UTC(2026, 11, 11, 23, 59, 30) / 1000 + 60,
   ]);
+});
+
+test('a player can send DAILY_SENDS a UTC day, counted apart from asking', async () => {
+  const kv = fakeKv();
+  const noon = new Date('2026-12-11T12:00:00Z');
+  for (let i = 0; i < DAILY_QUESTIONS; i++) await underDailyLimit(kv, '203.0.113.7', noon);
+  for (let i = 0; i < DAILY_SENDS; i++) assert.equal(await underDailySends(kv, '203.0.113.7', noon), true);
+  assert.equal(await underDailySends(kv, '203.0.113.7', noon), false);
+  assert.equal(await underDailySends(kv, '203.0.113.7', new Date('2026-12-12T00:01:00Z')), true);
+  assert.ok([...kv.store].every(([key, value]) => !key.includes('203.0.113') && !value.includes('203.0.113')));
+  assert.equal(new Set([...kv.store.keys()].filter((key) => key.startsWith('ask-salt:2026-12-11'))).size, 1);
 });

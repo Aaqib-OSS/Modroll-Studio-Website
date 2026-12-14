@@ -9,3 +9,6 @@ export const MIN_SCORE = 0.6;
 export const MOD_BOOST = 0.05;
 export const MAX_BODY = 64 * 1024;
 export const DAILY_QUESTIONS = 20;
+export const DAILY_SENDS = 3;
+export const STUDIO_EMAIL = 'hello@modroll.studio';
+export const SENDER_EMAIL = 'ask@modroll.studio';

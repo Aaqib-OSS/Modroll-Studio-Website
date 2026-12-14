@@ -5,6 +5,18 @@ const TEXT = {
   invalid: 'Keep your question under 500 characters.',
 };
 
+export const SEND_OFFER =
+  "Should I send this question to the studio so we can add it to the docs? Only the question is sent, so we can't reply.";
+
+const SEND_TEXT = {
+  sent: 'Sent. Thanks!',
+  limit: "You've sent a lot today. You can still email hello@modroll.studio.",
+};
+
+export function sendResultText(status) {
+  return SEND_TEXT[status] ?? "Couldn't send it. You can email hello@modroll.studio.";
+}
+
 export function fallbackMessage(status, mod) {
   if (status === 'invalid') return { text: TEXT.invalid, links: [] };
   const links = [{ label: 'Email hello@modroll.studio', href: 'mailto:hello@modroll.studio' }];

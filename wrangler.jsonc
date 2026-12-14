@@ -17,6 +17,7 @@
   "vectorize": [{ "binding": "VECTORIZE", "index_name": "modroll-docs" }],
   "kv_namespaces": [{ "binding": "STATE", "id": "4702c27f39e14708a77d91c673acae82" }],
   "ratelimits": [{ "name": "ASK_LIMITER", "namespace_id": "1001", "simple": { "limit": 10, "period": 60 } }],
+  "send_email": [{ "name": "EMAIL", "destination_address": "hello@modroll.studio", "allowed_sender_addresses": ["ask@modroll.studio"] }],
   "triggers": { "crons": ["*/30 * * * *"] },
   "vars": { "VECTORIZE_INDEX": "modroll-docs" },
   "env": {
@@ -33,6 +34,7 @@
       "vectorize": [{ "binding": "VECTORIZE", "index_name": "modroll-docs-dev", "remote": true }],
       "kv_namespaces": [{ "binding": "STATE", "id": "local-dev" }],
       "ratelimits": [{ "name": "ASK_LIMITER", "namespace_id": "1001", "simple": { "limit": 10, "period": 60 } }],
+      "send_email": [{ "name": "EMAIL", "destination_address": "hello@modroll.studio", "allowed_sender_addresses": ["ask@modroll.studio"] }],
       "vars": { "VECTORIZE_INDEX": "modroll-docs-dev" }
     }
   }
