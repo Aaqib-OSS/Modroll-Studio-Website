@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router';
 import mods from '../../data/mods.js';
-import { askQuestion } from './ask.js';
-import { fallbackMessage, modFromPath } from './messages.js';
+import { askQuestion, sendQuestion } from './ask.js';
+import { SEND_OFFER, fallbackMessage, modFromPath, sendResultText } from './messages.js';
 import styles from './AskWidget.module.scss';
 
 const MAX_HISTORY = 6;
@@ -19,6 +19,19 @@ function toHistory(turns) {
 
 function linkProps(href) {
   return href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {};
+}
+
+function SendOffer({ send, last, onSend }) {
+  if (send !== 'offer' && send !== 'sending') return <p className={styles.offer}>{sendResultText(send)}</p>;
+  if (!last) return null;
+  return (
+    <div className={styles.offer}>
+      <p>{SEND_OFFER}</p>
+      <button type="button" disabled={send === 'sending'} onClick={onSend}>
+        Send to the studio
+      </button>
+    </div>
+  );
 }
 
 export default function AskWidget() {
@@ -58,8 +71,26 @@ export default function AskWidget() {
       ...current,
       result.status === 'answer'
         ? { kind: 'answer', text: result.answer, sources: result.sources }
-        : { kind: 'fallback', ...fallbackMessage(result.status, mod) },
+        : {
+            kind: 'fallback',
+            ...fallbackMessage(result.status, mod),
+            ...(result.status === 'not_found' && { question, mod: mod?.slug ?? null, send: 'offer' }),
+          },
     ]);
+  }
+
+  function setSend(index, send) {
+    setTurns((current) => current.map((turn, i) => (i === index ? { ...turn, send } : turn)));
+  }
+
+  async function sendToStudio(index) {
+    const turn = turns[index];
+    if (turn.send !== 'offer') return;
+    setSend(index, 'sending');
+    const { status } = await sendQuestion({ question: turn.question, mod: turn.mod });
+    setSend(index, status);
+    // The button is replaced by the result, which would drop focus out of the panel and its Escape key.
+    inputRef.current?.focus();
   }
 
   function onInputKeyDown(event) {
@@ -109,6 +140,9 @@ export default function AskWidget() {
                       ))}
                     </ul>
                   )}
+                  {turn.send && (
+                    <SendOffer send={turn.send} last={i === turns.length - 1} onSend={() => sendToStudio(i)} />
+                  )}
                 </div>
               ),
             )}
@@ -136,7 +170,7 @@ export default function AskWidget() {
               Ask
             </button>
           </form>
-          <p className={styles.note}>We don't store your questions.</p>
+          <p className={styles.note}>We don't store your questions. One you send to us comes to us by email.</p>
         </div>
       )}
       <button
