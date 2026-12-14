@@ -1,7 +1,8 @@
 {
-  "version": "0.2.25",
+  "version": "0.2.26",
   "repo": "https://github.com/modrollstudio/Critfall",
   "files": [
+    "player-guide.md",
     "faq.md",
     "dice-expressions.md",
     "client-feedback.md",
@@ -13,5 +14,5 @@
     "compat.md",
     "api.md"
   ],
-  "synced": "2026-12-10"
+  "synced": "2026-12-14"
 }

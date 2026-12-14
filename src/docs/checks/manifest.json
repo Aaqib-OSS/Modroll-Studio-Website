@@ -1,7 +1,8 @@
 {
-  "version": "0.2.4",
+  "version": "0.2.5",
   "repo": "https://github.com/modrollstudio/Checks",
   "files": [
+    "player-guide.md",
     "character-creation.md",
     "presets.md",
     "traits.md",
@@ -22,5 +23,5 @@
     "critfall.md",
     "api.md"
   ],
-  "synced": "2026-12-10"
+  "synced": "2026-12-14"
 }
