@@ -1,9 +1,9 @@
 {
-  "version": "0.2.1",
+  "version": "0.2.2",
   "repo": "https://github.com/modrollstudio/Headless-Horseman",
   "files": [
     "player-guide.md",
     "reference.md"
   ],
-  "synced": "2026-12-14"
+  "synced": "2026-12-15"
 }

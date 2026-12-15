@@ -1,5 +1,5 @@
 {
-  "version": "0.2.5",
+  "version": "0.2.6",
   "repo": "https://github.com/modrollstudio/Checks",
   "files": [
     "player-guide.md",
@@ -23,5 +23,5 @@
     "critfall.md",
     "api.md"
   ],
-  "synced": "2026-12-14"
+  "synced": "2026-12-15"
 }
