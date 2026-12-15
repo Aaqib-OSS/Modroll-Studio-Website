@@ -14,7 +14,7 @@ const roadmap = [
   {
     title: `Initiative`,
     status: `released`,
-    note: `Dice driven turn order for Minecraft combat, out now on CurseForge. 0.3.0 adds mob turns. Feature requests are welcome.`,
+    note: `Dice driven turn order for Minecraft combat, with mobs taking their own turns, out now on CurseForge. Feature requests are welcome.`,
   },
   {
     title: `Checks`,
@@ -27,6 +27,11 @@ const roadmap = [
     note: `A Halloween boss: a headless rider and his Gallows Steed, at midnight through October — out now on CurseForge and Modrinth.`,
   },
   {
+    title: `Spells`,
+    status: `ongoing`,
+    note: `Tabletop spellcasting for Checks' caster classes: spell slots, preparing spells and a spell wheel. 80 of the about 110 SRD spells planned for the first release are built.`,
+  },
+  {
     title: `Depths`,
     status: `next`,
     note: `Party runs through generated dungeons in the dark, with traps, ambushes, secret doors and a boss at the bottom, all rolled through Critfall. Waiting on its art.`,
@@ -35,11 +40,6 @@ const roadmap = [
     title: `Monsters`,
     status: `next`,
     note: `Goblins, hobgoblins, dire wolves and the bugbear, each with their own tactics and every roll through Critfall. Waiting on its art.`,
-  },
-  {
-    title: `Spells`,
-    status: `planned`,
-    note: `Tabletop spellcasting for Checks' caster classes: spell slots, preparing spells, a spell wheel and about 110 SRD spells in the first release.`,
   },
   {
     title: `Treasury`,
