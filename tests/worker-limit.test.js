@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { DAILY_QUESTIONS, DAILY_SENDS } from '../worker/config.js';
-import { underDailyLimit, underDailySends } from '../worker/limit.js';
+import { clientKey, underDailyLimit, underDailySends } from '../worker/limit.js';
 
 function fakeKv() {
   const store = new Map();
@@ -13,6 +13,21 @@ function fakeKv() {
     async put(key, value, options) { puts.push([key, value, options]); store.set(key, value); },
   };
 }
+
+test('clientKey collapses IPv6 to its /64 and leaves IPv4 alone', () => {
+  assert.equal(clientKey('203.0.113.7'), '203.0.113.7');
+  assert.equal(clientKey('2001:db8:1:2:3:4:5:6'), '2001:0db8:0001:0002');
+  assert.equal(clientKey('2001:db8::1'), '2001:0db8:0000:0000');
+  assert.equal(clientKey('2001:db8:1:2:ffff::1'), '2001:0db8:0001:0002');
+  assert.equal(clientKey(null), 'unknown');
+});
+
+test('addresses in one IPv6 /64 share a daily count', async () => {
+  const kv = fakeKv();
+  const noon = new Date('2026-12-11T12:00:00Z');
+  for (let i = 0; i < DAILY_QUESTIONS; i++) assert.equal(await underDailyLimit(kv, clientKey(`2001:db8:1:2::${i}`), noon), true);
+  assert.equal(await underDailyLimit(kv, clientKey('2001:db8:1:2:ffff::9'), noon), false);
+});
 
 test('a player gets DAILY_QUESTIONS questions a UTC day', async () => {
   const kv = fakeKv();

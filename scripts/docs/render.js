@@ -33,6 +33,8 @@ function shorten(text) {
 function rewriteHref(href, { slug, files, repo, version }) {
   const github = href.match(/^(https:\/\/github\.com\/[^/]+\/[^/]+)\/blob\/[^/]+\/docs\/([^#]+)(#.*)?$/i);
   if (github && github[1].toLowerCase() === repo.toLowerCase() && files.includes(github[2])) return docUrl(slug, github[2]) + (github[3] ?? '');
+  const scheme = href.match(/^([a-z][a-z0-9+.-]*):/i);
+  if (scheme && !/^(https?|mailto)$/i.test(scheme[1])) return '#';
   if (/^([a-z][a-z0-9+.-]*:|#|\/)/i.test(href)) return href;
   const [path, hash] = href.split('#');
   const resolved = posix.normalize(posix.join('docs', path));

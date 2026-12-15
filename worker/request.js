@@ -31,11 +31,39 @@ export function parseSendBody(body) {
   return question ? { question, mod: modOf(body) } : null;
 }
 
+// Reads at most max bytes, so a missing or lying Content-Length can't make us buffer a huge body.
+async function readCapped(stream, max) {
+  const reader = stream.getReader();
+  const chunks = [];
+  let size = 0;
+  for (let next = await reader.read(); !next.done; next = await reader.read()) {
+    size += next.value.byteLength;
+    if (size > max) {
+      await reader.cancel();
+      return null;
+    }
+    chunks.push(next.value);
+  }
+  const bytes = new Uint8Array(size);
+  let at = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, at);
+    at += chunk.byteLength;
+  }
+  return new TextDecoder().decode(bytes);
+}
+
 // Requiring JSON makes a browser on another site ask first, and with no CORS headers it never sends the question.
 export async function readJson(request) {
   if (request.headers.get('Content-Type')?.split(';')[0].trim().toLowerCase() !== 'application/json') return null;
-  if (Number(request.headers.get('Content-Length')) > MAX_BODY) return null;
-  return request.json().catch(() => null);
+  if (Number(request.headers.get('Content-Length')) > MAX_BODY || !request.body) return null;
+  const text = await readCapped(request.body, MAX_BODY);
+  if (text === null) return null;
+  try {
+    return JSON.parse(text);
+  } catch {
+    return null;
+  }
 }
 
 export async function readAsk(request) {
