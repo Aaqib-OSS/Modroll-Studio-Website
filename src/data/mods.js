@@ -274,7 +274,7 @@ const mods = [
       },
       {
         title: 'Hobgoblins',
-        text: 'Soldiers with longsword and shield, bowmen with poisoned arrows, and a captain with a boss bar. Pack Tactics gives them advantage while an ally stands next to their target.',
+        text: "Soldiers with longsword and shield, bowmen with plain arrows that hit harder than a goblin archer's, and a captain with a boss bar. Pack Tactics gives them advantage while an ally stands next to their target.",
       },
       {
         title: 'Dire wolves',
