@@ -83,7 +83,8 @@ then its governing ability modifier plus any skill proficiency (which has its ow
 
 ## Commands
 
-`set` and `prof` require op (permission level 2).
+`set` and `prof` require op (permission level 2), and so does `get` on another player or a mob, unless
+`commands.view_others` is `true` (see [scores-config.md](scores-config.md#commands)).
 
 - `/checks get <target>` shows the six abilities, the proficiency bonus and saves, then every skill
   as `stealth +3 (dex, passive 13)`, with its proficiency when it has one:

@@ -155,16 +155,21 @@ all fall back to `default_mental_score`.
 
 ## Commands
 
-Every command except `help`, `get` and a player's own `roll` requires op (permission level 2).
+Every command except `help`, and `get` and `roll` on a player's own character, requires op (permission level 2).
+`commands.view_others: true` (default `false`) lets any player use `get` on another player or a mob too.
+Players without op can't use selectors such as `@s`, so they name the target: a player's name or an
+entity's UUID.
 
 - `/checks help [command]` lists every `/checks` command you have permission for, each with its
   syntax and a one-line description below it; clicking one puts that command in the chat box.
   Naming a command shows a longer description and an example (`/checks help roll`).
 
+- `/checks get` with no target shows your own scores.
 - `/checks get <target> [ability/skill]` shows an entity's effective scores and modifiers, its
   proficiency bonus and save modifiers, plus its skills, with the same values as the stat screen:
   skill and save modifiers and passive scores include [bonus sources](bonus-sources.md) (see [skills.md](skills.md#commands) and
-  [proficiency.md](proficiency.md#commands)).
+  [proficiency.md](proficiency.md#commands)). On another player or a mob it is op only, unless
+  `commands.view_others` is `true`.
 - `/checks set <player> <ability/skill/proficiency> <value>` sets and persists a player's ability
   score (`1..30`), skill bonus (`-30..30`) or proficiency bonus (`0..10`).
 - `/checks prof <player> <skill/ability> <none/proficient/expertise>` sets and persists a player's

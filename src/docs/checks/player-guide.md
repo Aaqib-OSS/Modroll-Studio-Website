@@ -87,7 +87,8 @@ See [rests](rests.md) and [levelling](levelling.md).
 - Both are under Controls, Critfall: Checks.
 - `/checks roll stealth` rolls a check for your character, `/checks roll stealth 15` against DC 15. Players
   within 16 blocks see the result.
-- `/checks get <target>` shows the scores of a player or a mob.
+- `/checks get` shows your own scores. On another player or a mob, `/checks get` is op only, unless the
+  server turns on `commands.view_others`.
 
 ## How does Checks work with the other Modroll mods?
 
