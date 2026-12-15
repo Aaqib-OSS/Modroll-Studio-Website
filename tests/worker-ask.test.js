@@ -75,6 +75,20 @@ test('refuses before any AI call', async () => {
   assert.equal(limited.calls.ai.length + env.calls.ai.length, 0);
 });
 
+test('a body over the cap with no Content-Length is rejected before any AI call', async () => {
+  const env = fakeEnv({ matches: [{ id: 'r', score: 0.8, metadata: rests }], answer: 'Sit [1].' });
+  const bytes = new TextEncoder().encode(`${JSON.stringify({ question: 'Hi' })}${' '.repeat(MAX_BODY)}`);
+  const body = new ReadableStream({ start(controller) { controller.enqueue(bytes); controller.close(); } });
+  const request = new Request('https://modroll.studio/api/ask', {
+    method: 'POST',
+    headers: { 'CF-Connecting-IP': '203.0.113.7', 'Content-Type': 'application/json' },
+    body,
+    duplex: 'half',
+  });
+  assert.equal((await handleAsk(request, env)).status, 400);
+  assert.equal(env.calls.ai.length, 0);
+});
+
 test('nothing close enough skips the text model', async () => {
   const env = fakeEnv({ matches: [{ id: 'r', score: 0.4, metadata: rests }] });
   assert.deepEqual(await (await handleAsk(post({ question: 'How do I tame a dragon?' }), env)).json(), { status: 'not_found' });

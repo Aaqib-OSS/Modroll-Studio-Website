@@ -1,7 +1,7 @@
 import { EMBEDDING_MODEL, TEXT_MODEL, TOP_K } from './config.js';
 import { readAsk } from './request.js';
 import { buildMessages, embedQuery, parseAnswer, pickPassages } from './answer.js';
-import { underDailyLimit } from './limit.js';
+import { clientKey, underDailyLimit } from './limit.js';
 import { errorLabel } from './errors.js';
 
 function reply(status, body) {
@@ -12,7 +12,7 @@ function reply(status, body) {
 export async function handleAsk(request, env) {
   if (request.method !== 'POST') return reply(405, { status: 'invalid' });
   try {
-    const ip = request.headers.get('CF-Connecting-IP') ?? 'unknown';
+    const ip = clientKey(request.headers.get('CF-Connecting-IP'));
     const { success } = await env.ASK_LIMITER.limit({ key: ip });
     if (!success) return reply(429, { status: 'busy' });
     const ask = await readAsk(request);

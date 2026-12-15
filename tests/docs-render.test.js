@@ -31,7 +31,7 @@ test('long descriptions are cut at a word', () => {
 });
 
 test('links', () => {
-  const md = '# T\n\n[a](skills.md) [b](skills.md#passive-scores) [c](#short-rest) [d](design-decisions.md) [e](../examples/presets/lite.json) [f](https://example.com)\n';
+  const md = '# T\n\n[a](skills.md) [b](skills.md#passive-scores) [c](#short-rest) [d](design-decisions.md) [e](../examples/presets/lite.json) [f](https://example.com) [g](javascript:alert(1)) [h](mailto:hi@modroll.studio)\n';
   const { html } = renderDoc(md, { slug: 'checks', files: ['rests.md', 'skills.md'], repo: 'https://github.com/modrollstudio/Checks', version: '0.2.4' });
   assert.ok(html.includes('href="/mods/checks/docs/skills"'));
   assert.ok(html.includes('href="/mods/checks/docs/skills#passive-scores"'));
@@ -39,6 +39,8 @@ test('links', () => {
   assert.ok(html.includes('href="https://github.com/modrollstudio/Checks/blob/v0.2.4/docs/design-decisions.md"'));
   assert.ok(html.includes('href="https://github.com/modrollstudio/Checks/blob/v0.2.4/examples/presets/lite.json"'));
   assert.ok(html.includes('href="https://example.com"'));
+  assert.ok(html.includes('href="mailto:hi@modroll.studio"'));
+  assert.ok(!html.includes('javascript:'));
 });
 
 test('GitHub links to a listed doc become site links', () => {
