@@ -1,6 +1,6 @@
 import { SENDER_EMAIL, STUDIO_EMAIL } from './config.js';
 import { errorLabel } from './errors.js';
-import { underDailySends } from './limit.js';
+import { clientKey, underDailySends } from './limit.js';
 import { readSend } from './request.js';
 
 function reply(status, body) {
@@ -15,7 +15,7 @@ export function emailText({ question, mod }, now) {
 export async function handleSendQuestion(request, env, now = new Date()) {
   if (request.method !== 'POST') return reply(405, { status: 'invalid' });
   try {
-    const ip = request.headers.get('CF-Connecting-IP') ?? 'unknown';
+    const ip = clientKey(request.headers.get('CF-Connecting-IP'));
     const { success } = await env.ASK_LIMITER.limit({ key: ip });
     if (!success) return reply(429, { status: 'busy' });
     const send = await readSend(request);
